@@ -1,0 +1,131 @@
+﻿@{
+
+    ViewData["Title"] = "Home";
+    Layout = null;
+
+}
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .success-msg {
+        background-color: #d1e7dd;
+        color: #0f5132;
+        border: 1px solid #badbcc;
+        padding: 12px 18px;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 500;
+        width: 100%;
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .hero-bg {
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: gradientShift 10s ease infinite alternate;
+    }
+
+
+    .hero-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+        padding: 50px 60px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .hero-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+
+    h1 {
+        font-size: 2.3rem;
+        color: #333;
+    }
+
+    h5 {
+        color: #555;
+        letter-spacing: 1px;
+    }
+
+    .btn {
+        padding: 10px 25px;
+        font-size: 16px;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        border: none;
+    }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2575fc, #6a11cb);
+            transform: scale(1.08);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+    .mt-4 {
+        margin-top: 1.5rem;
+    }
+
+    .m-2 {
+        margin: 0.5rem;
+    }
+</style>
+
+
+<div class="hero-bg">
+<div class="hero-card">
+<h1 class="fw-bold">Employee Management System</h1>
+
+ 
+        <h5 class="mt-4">Login As</h5>
+ 
+        <div class="mt-4">
+<!-- Employee -->
+<a asp-controller="Account"
+
+               asp-action="Login"
+
+               asp-route-role="User"
+
+               class="btn btn-primary m-2"
+>User</a>     
+<!-- Admin -->
+
+<a asp-controller="Account"
+
+               asp-action="Login"
+
+               asp-route-role="Admin"
+
+               class="btn btn-primary m-2">
+
+               Admin
+</a>
+        </div>
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="success-msg mt-3">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+    </div>
+</div>
+</div>
+</div>
+ 

@@ -1,0 +1,14 @@
+# Build and Temporary Files
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+node_modules/
+# Environment and Config
+appsettings.Development.json
+appsettings.json
+*.env
+# OS Files
+.DS_Store
+Thumbs.db

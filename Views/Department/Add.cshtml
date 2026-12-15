@@ -1,0 +1,42 @@
+﻿@using EmployeeManagementSystem.ViewModels
+@model DepartmentViewModel
+@{
+    ViewData["Title"] = "Add new department";
+}
+<style>
+    .info-text {
+        color: red;
+        margin-top: 10px;
+        text-align: center;
+        font-size: 15px;
+    }
+</style>
+
+<div class="p-4 container">
+    <div class="row p-4">
+        <div class="col-md-12">
+            <h3>Add new department</h3>
+        </div>
+    </div>
+    <div class="row p-4">
+        <div class="col-md-6">
+            <form asp-controller="Department" asp-action="Add" method="post">
+                <div class="mb-3">
+                    <label for="DeptId" class="form-label fw-bold">Department Id</label>
+                    <input asp-for="DeptId" type="text" class="form-control">
+                    <span asp-validation-for="DeptId" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label for="Name" class="form-label fw-bold">Department Name</label>
+                    <input asp-for="DeptName" type="text" class="form-control">
+                    <span asp-validation-for="DeptName" class="text-danger"></span>
+                </div>
+                @if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+                {
+                    <p class="info-text">@ViewBag.ErrorMessage</p>
+                }
+                <button type="submit" class="btn btn-dark">Submit</button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,176 @@
+﻿@using EmployeeManagementSystem.ViewModels
+@model PaginatedList<EmployeeViewModel>
+@{
+    ViewData["Title"] = "All Employees";
+}
+
+<style>
+    .table-container {
+        max-height: calc(100vh - 180px);
+        margin: 6px 0 10px 0; 
+        overflow-y: auto;
+        overflow-x: auto;
+        background: white;
+        border-radius: 6px;
+        border: 2px solid #d1d5db; 
+        box-shadow: 0 10px 24px rgba(0,0,0,0.6);
+    }
+    .table th,
+    .table td {
+        padding: 0.35rem 0.6rem; 
+        font-size: 0.9rem; 
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+
+    thead th {
+        position: sticky;
+        top: 0;
+        background: white;
+        z-index: 2;
+        padding-top: 0.6rem;
+        padding-bottom: 0.6rem;
+    }
+</style>
+
+<div class="container-fluid pt-1 px-2 pb-2 h-100 d-flex flex-column">
+    <div class="row mb-2">
+        <div class="col-md-12">
+            <h3 class="mt-0 mb-1">All Employees</h3>
+        </div>
+    </div>
+    <div class="row align-items-center mb-2">
+        <div class="col-md-6">
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <form class="d-flex" asp-action="Index" asp-controller="Employee">
+                <input name="searchString" class="form-control me-1" type="search" placeholder="Search" aria-label="Search" value="@ViewData["CurrentFilter"]">
+                <button class="btn btn-dark ms-2" type="submit">Search</button>
+                @if (Context.Session.GetString("UserType") == ("Admin"))
+                {
+                    <a asp-action="Upload" asp-controller="Employee" class="btn btn-primary ms-2">UploadFile</a>
+                    <a class="btn btn-primary ms-2" asp-action="Download" asp-controller="Employee"
+                       asp-route-currentFilter="@ViewData["CurrentFilter"]"
+                       asp-route-sortOrder="@ViewData["CurrentSort"]">DownloadFile</a>
+                }
+                
+            </form>
+            
+        </div>
+        <div class="col-md-6">
+            <a asp-action="Index" class="text-dark">Back to Full List</a>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 px-1">
+            <div class="table-container">
+                <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col"><a class="text-dark" asp-controller="Employee" asp-action="Index" asp-route-sortOrder=@ViewData["NameSortParam"] asp-route-currentFilter="@ViewData["CurrentFilter"]">FirstName</a></th>
+                        <th scope="col">LastName</th>
+                        <th scope="col"><a asp-action="Index" asp-route-sortOrder="@ViewData["DateOfBirthSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]" class="text-dark">DateOfBirth</a></th>
+                        <th scope="col"><a asp-action="Index" asp-route-sortOrder="@ViewData["DateOfBirthSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]" class="text-dark">DateOfJoining</a></th>
+                        <th scope="col">Gender</th>
+                        <th scope="col">MaritalStatus</th>
+                        <th scope="col">BasicSalary</th>
+                        <th scope="col">Designation</th>
+                        <th scope="col">Grade</th>
+                        <th scope="col">DepartmentId</th>
+
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var employee in Model.Items)
+                    {
+                        <tr>
+                            <th scope="row">@employee.EmpId</th>
+                            <td>@employee.FirstName</td>
+                            <td>@employee.LastName</td>
+                            <td>@employee.DateOfBirth.ToString("dd-MM-yyyy")</td>
+                            <td>@employee.DateOfJoining.ToString("dd-MM-yyyy")</td>
+                            <td>@(employee.Gender == "M" ? "Male" : "Female")</td>
+                            <td>@(employee.MaritalStatus == "M" ? "Married" : "Single")</td>
+                            <td>@employee.BasicSalary</td>
+                            <td>@employee.Designation</td>
+                            <td>@employee.GradeCode</td>
+                            <td>@employee.DeptId</td>
+                            
+                            <td><a class="btn btn-dark" asp-controller="Employee" asp-action="Edit" asp-route-id="@employee.EmpId">Edit</a></td>
+                            <td><a class="btn btn-danger" asp-action="Delete" asp-controller="Employee" asp-route-id="@employee.EmpId" onClick="return confirm('Are you sure you want to delete this employee?')">Delete</a></td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    @*Paging*@
+    <div class="row">
+        <div class="col-md-6">
+        </div>
+        <div class="col-md-6">
+            <nav>
+                <ul class="pagination justify-content-end">
+                    <li class="page-item @(Model.PageIndex == 1 ? "disabled" : "")">
+                        <a class="page-link text-black" asp-route-pageNumber="1"
+                           asp-route-sortOrder="@ViewData["CurrentSort"]"
+                           asp-route-currentFilter="@ViewData["CurrentFilter"]">
+                            <span>First</span>
+                        </a>
+                    </li>
+
+                    <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+                        <a class="page-link text-black" asp-route-pageNumber="@(Model.PageIndex - 1)"
+                           asp-route-sortOrder="@ViewData["CurrentSort"]"
+                           asp-route-currentFilter="@ViewData["CurrentFilter"]">
+                            <span>Previous</span>
+                        </a>
+                    </li>
+
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        <li class="page-item @(Model.PageIndex == i ? "active" : "")">
+                            <a class="page-link text-black" asp-route-pageNumber="@i"
+                               asp-route-sortOrder="@ViewData["CurrentSort"]"
+                               asp-route-currentFilter="@ViewData["CurrentFilter"]">@i</a>
+                        </li>
+                    }
+
+                    <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+                        <a class="page-link text-black" asp-route-pageNumber="@(Model.PageIndex + 1)"
+                           asp-route-sortOrder="@ViewData["CurrentSort"]"
+                           asp-route-currentFilter="@ViewData["CurrentFilter"]">
+                            <span>Next</span>
+                        </a>
+                    </li>
+                    <li class="page-item @(Model.PageIndex == Model.TotalPages ? "disabled" : "")">
+                        <a class="page-link text-black" asp-route-pageNumber="@Model.TotalPages"
+                           asp-route-sortOrder="@ViewData["CurrentSort"]"
+                           asp-route-currentFilter="@ViewData["CurrentFilter"]">
+                            <span>Last</span>
+                        </a>
+                    </li>
+
+                    
+
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>

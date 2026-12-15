@@ -1,0 +1,172 @@
+﻿@using EmployeeManagementSystem.ViewModels
+@model EmployeeViewModel
+@{
+    ViewData["Title"] = "All employees";
+}
+<style>
+    .info-text {
+        color: red;
+        margin-top: 10px;
+        text-align: center;
+        font-size: 15px;
+    }
+</style>
+<div class="p-4 container">
+    <div class="row p-4">
+        <div class="col-md-12">
+            <h3>Add New Employee</h3>
+        </div>
+    </div>
+
+    <div class="row p-4">
+        <div class="col-md-6">
+
+            <form asp-controller="Employee" asp-action="Add" method="post">
+
+                <div class="mb-3">
+                    <label asp-for="EmpId" class="form-label fw-bold">Employee Id</label>
+                    <input asp-for="EmpId" class="form-control" />
+                    <span asp-validation-for="EmpId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Please choose department</label>
+                    <select asp-for="DeptId" asp-items="ViewBag.Departments"></select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="FirstName" class="form-label fw-bold">First Name</label>
+                    <input asp-for="FirstName" class="form-control" />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="LastName" class="form-label fw-bold">Last Name</label>
+                    <input asp-for="LastName" class="form-control" />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="DateOfBirth" class="form-label fw-bold"></label>
+                    <input asp-for="DateOfBirth" type="date" class="form-control" />
+                    <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="DateOfJoining" class="form-label fw-bold"></label>
+                    <input asp-for="DateOfJoining" type="date" class="form-control" />
+                    <span asp-validation-for="DateOfJoining" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Designation" class="form-label fw-bold"></label>
+                    <input asp-for="Designation" class="form-control" />
+                    <span asp-validation-for="Designation" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="GradeCode" class="form-label fw-bold">Grade</label>
+                    <input asp-for="GradeCode" class="form-control" />
+                    <span asp-validation-for="GradeCode" class="text-danger"></span>
+                </div>
+
+
+
+                <div class="mb-3">
+                    <label asp-for="BasicSalary" class="form-label fw-bold"></label>
+                    <input asp-for="BasicSalary" type="number" class="form-control" />
+                    <span asp-validation-for="BasicSalary" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Marital Status</label>
+
+                    <div class="d-flex">
+                        <div class="form-check px-3">
+                            <input asp-for="MaritalStatus"
+                                   class="form-check-input"
+                                   type="radio"
+                                   value="M" />
+
+                            <label class="form-check-label">
+                                Married
+                            </label>
+                        </div>
+
+                        <div class="form-check px-3">
+                            <input asp-for="MaritalStatus"
+                                   class="form-check-input"
+                                   type="radio"
+                                   value="S" />
+
+                            <label class="form-check-label">
+                                Single
+                            </label>
+                        </div>
+                    </div>
+
+                    <span asp-validation-for="MaritalStatus" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Gender</label>
+
+                    <div class="d-flex">
+                        <div class="form-check px-3">
+                            <input asp-for="Gender"
+                                   class="form-check-input"
+                                   type="radio"
+                                   value="M" />
+
+                            <label class="form-check-label">
+                                Male
+                            </label>
+                        </div>
+
+                        <div class="form-check px-3">
+                            <input asp-for="Gender"
+                                   class="form-check-input"
+                                   type="radio"
+                                   value="F" />
+
+                            <label class="form-check-label">
+                                Female
+                            </label>
+                        </div>
+                    </div>
+
+                    <span asp-validation-for="Gender" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ContactNumber" class="form-label fw-bold"></label>
+                    <input asp-for="ContactNumber" class="form-control" />
+                    <span asp-validation-for="ContactNumber" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="HomeAddress" class="form-label fw-bold"></label>
+                    <textarea asp-for="HomeAddress"
+                              class="form-control"
+                              rows="3"></textarea>
+
+                    <span asp-validation-for="HomeAddress" class="text-danger"></span>
+                </div>
+
+                @if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+
+                {
+                    <p class="info-text">@ViewBag.ErrorMessage</p>
+                }
+
+                <button type="submit" class="btn btn-dark">
+                    Submit
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
