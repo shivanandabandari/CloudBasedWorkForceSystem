@@ -52,4 +52,4 @@ jobs:
           app-name: 'MyApp321'
           slot-name: 'Production'
           package: .
-          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_0BB758AB9D374D96A9C3F733B6715477 }}
+          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_8367C51C29EC4413B514C821704FBAB8 }}
