@@ -10,6 +10,17 @@ namespace EmployeeManagementSystem
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+            var connectionString =
+    builder.Configuration.GetConnectionString("DefaultConnection");
+
+Console.WriteLine(
+    $"DefaultConnection configured: {!string.IsNullOrWhiteSpace(connectionString)}");
+
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "DefaultConnection is missing from application configuration.");
+}
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
